@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "WebFetch(domain:wahapedia.ru)",
-      "WebFetch(domain:www.warhammer-community.com)",
-      "WebSearch"
-    ]
-  }
-}
