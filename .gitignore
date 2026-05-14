@@ -1,0 +1,15 @@
+target/
+.mvn/
+*.iml
+.idea/
+.vscode/
+node_modules/
+src/main/frontend/generated/
+src/main/bundles/
+package-lock.json
+package.json
+tsconfig.json
+types.d.ts
+vite.config.ts
+vite.generated.ts
+.DS_Store

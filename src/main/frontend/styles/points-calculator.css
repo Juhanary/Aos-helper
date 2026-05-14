@@ -1,0 +1,147 @@
+/*
+ * Pisteenlaskurin näkymäkohtainen CSS.
+ * Vaatimus: näkymäkohtainen CSS, joka vaikuttaa useaan vaadin-komponenttiin
+ * samassa näkymässä (button, div, span jne.) ja käyttää hover/focus/transition.
+ */
+
+.points-calculator-view {
+  background: linear-gradient(180deg, var(--lumo-base-color) 0%, var(--lumo-contrast-5pct) 100%);
+}
+
+.points-calculator-view h2 {
+  color: var(--lumo-primary-text-color);
+}
+
+.points-calculator-view .players-row {
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.points-calculator-view .player-panel {
+  flex: 1;
+  min-width: 0;
+}
+
+.points-calculator-view .player-name {
+  margin: 0;
+  font-family: "Cinzel", serif;
+}
+
+.points-calculator-view .vp-total-headline {
+  margin: 0 0 0 auto;
+  color: var(--aos-accent);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.points-calculator-view .round-row {
+  border: 1px solid var(--lumo-contrast-10pct);
+  border-radius: var(--lumo-border-radius-m);
+  padding: 0.6rem 0.8rem !important;
+  margin-top: 0.6rem;
+  background: var(--lumo-base-color);
+  width: 100%;
+}
+
+.points-calculator-view .round-header {
+  font-size: 0.95rem;
+  color: var(--lumo-secondary-text-color);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.points-calculator-view .round-vp {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-weight: 600;
+  color: var(--aos-accent);
+}
+
+/* Objective-napit */
+.points-calculator-view .objectives-row {
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.points-calculator-view .objective-btn {
+  /* Hover/focus/transition (vaatimus) */
+  transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+.points-calculator-view .objective-btn:hover {
+  transform: translateY(-1px);
+}
+.points-calculator-view .objective-btn:focus-visible {
+  outline: 3px solid var(--lumo-primary-color-10pct);
+}
+.points-calculator-view .objective-btn.objective-held {
+  background: var(--lumo-success-color);
+  color: white;
+}
+.points-calculator-view .objective-btn.objective-held::before {
+  content: "✓ ";
+}
+
+/* Battle Tactic -kortit */
+.points-calculator-view .tactics-row {
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+.points-calculator-view .tactic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  align-items: center;
+  width: 7rem;
+  padding: 0.6rem 0.4rem;
+  border: 2px solid var(--lumo-contrast-20pct);
+  border-radius: var(--lumo-border-radius-m);
+  background: var(--lumo-base-color);
+  cursor: pointer;
+  user-select: none;
+  text-align: center;
+  /* Hover/focus/transition - vaatimus */
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+  outline: none;
+}
+.points-calculator-view .tactic-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 14px rgba(20, 30, 60, 0.15);
+  border-color: var(--lumo-primary-color);
+}
+.points-calculator-view .tactic-card:focus-visible {
+  border-color: var(--lumo-primary-color);
+  box-shadow: 0 0 0 3px var(--lumo-primary-color-10pct);
+}
+.points-calculator-view .tactic-card .tactic-emoji {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.points-calculator-view .tactic-card .tactic-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.points-calculator-view .tactic-card .tactic-vp {
+  font-size: 0.7rem;
+  color: var(--lumo-secondary-text-color);
+}
+.points-calculator-view .tactic-card.state-selected {
+  border-color: var(--aos-accent);
+  background: hsla(38, 90%, 50%, 0.07);
+}
+.points-calculator-view .tactic-card.state-completed {
+  border-color: var(--lumo-success-color);
+  background: hsla(135, 55%, 40%, 0.12);
+  animation: tactic-pop 280ms ease-out;
+}
+.points-calculator-view .tactic-card.state-completed .tactic-name::after {
+  content: " ✓";
+  color: var(--lumo-success-color);
+}
+
+@keyframes tactic-pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}

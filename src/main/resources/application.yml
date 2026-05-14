@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: aos-helper
+  profiles:
+    active: dev
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  web:
+    locale: fi
+    locale-resolver: accept_header
+
+vaadin:
+  launch-browser: false
+  productionMode: false
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.atmosphere: warn
+    org.hibernate.SQL: debug
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:h2:mem:aoshelper;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://db:5432/aoshelper}
+    username: ${DB_USER:aoshelper}
+    password: ${DB_PASSWORD:aoshelper}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
